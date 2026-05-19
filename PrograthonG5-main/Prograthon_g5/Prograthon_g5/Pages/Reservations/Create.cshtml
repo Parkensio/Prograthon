@@ -1,0 +1,51 @@
+@page
+@model Prograthon_g5.Pages.Reservations.CreateModel
+
+<h2>Crear reserva</h2>
+
+<form id="formCreate" onsubmit="return false;">
+    <label>Usuario</label>
+    <select id="userSelect">
+        @foreach (var u in Model.Users)
+        {
+            <option value="@u.Id">@u.Name (@u.Email)</option>
+        }
+    </select>
+    <br />
+    <label>Laboratorio</label>
+    <select id="labSelect">
+        @foreach (var l in Model.Laboratories)
+        {
+            <option value="@l.Id">@l.Name</option>
+        }
+    </select>
+    <br />
+    <label>Fecha</label>
+    <input type="date" id="fecha" />
+    <br />
+    <label>Hora inicio</label>
+    <input type="time" id="horaInicio" />
+    <br />
+    <label>Hora fin</label>
+    <input type="time" id="horaFin" />
+    <br />
+    <button id="btnCreate">Crear</button>
+</form>
+
+<div id="createResult"></div>
+
+<script src="/js/progra.js"></script>
+<script>
+    document.getElementById('btnCreate').addEventListener('click', function () {
+        const data = {
+            userId: parseInt(document.getElementById('userSelect').value),
+            laboratoryId: parseInt(document.getElementById('labSelect').value),
+            fecha: document.getElementById('fecha').value,
+            horaInicio: document.getElementById('horaInicio').value,
+            horaFin: document.getElementById('horaFin').value
+        };
+        progra.createReservation(data).then(r => {
+            document.getElementById('createResult').innerText = r.success ? 'Reserva creada' : 'Error';
+        });
+    });
+</script>

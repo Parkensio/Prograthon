@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <a class="button" href="{{ url_for('new_reserva') }}">Crear reserva</a>
+
+  <h3>Reservas activas</h3>
+  {% if reservas %}
+    <table>
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Laboratorio</th>
+          <th>Fecha</th>
+          <th>Hora inicio</th>
+          <th>Hora fin</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reservas %}
+        <tr>
+          <td>{{ r.usuario_nombre }}</td>
+          <td>{{ r.laboratorio_nombre }}</td>
+          <td>{{ r.fecha }}</td>
+          <td>{{ r.hora_inicio }}</td>
+          <td>{{ r.hora_fin }}</td>
+          <td>
+            <form class="inline" method="post" action="{{ url_for('cancel_reserva', id_reserva=r.id_reserva) }}" onsubmit="return confirm('Confirmar cancelación?');">
+              <button type="submit" style="background:#dc3545;color:#fff;border:none;padding:6px 10px;border-radius:4px;cursor:pointer">Cancelar</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No hay reservas activas.</p>
+  {% endif %}
+{% endblock %}

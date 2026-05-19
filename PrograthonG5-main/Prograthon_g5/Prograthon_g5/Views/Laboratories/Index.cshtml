@@ -1,0 +1,38 @@
+﻿@model List<Prograthon_g5.Models.Laboratory>
+
+@{
+    ViewData["Title"] = "Laboratorios";
+}
+
+<h2>Laboratorios</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Registrar laboratorio</a>
+</p>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>No hay laboratorios registrados.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Capacidad</th>
+                <th>Responsable</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var lab in Model)
+            {
+                <tr>
+                    <td>@lab.Name</td>
+                    <td>@lab.Capacity</td>
+                    <td>@lab.Responsible</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

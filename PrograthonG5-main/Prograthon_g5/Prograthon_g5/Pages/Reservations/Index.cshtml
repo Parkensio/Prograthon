@@ -1,0 +1,53 @@
+@page
+@model Prograthon_g5.Pages.Reservations.IndexModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Reservas";
+}
+
+<h2>Reservas</h2>
+
+<p>
+    <a asp-page="./Create" class="btn btn-primary">Crear reserva</a>
+</p>
+
+@if (Model.Reservations == null || Model.Reservations.Count == 0)
+{
+    <p>No hay reservas registradas.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Laboratorio</th>
+                <th>Fecha</th>
+                <th>Hora inicio</th>
+                <th>Hora fin</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Reservations)
+            {
+                <tr>
+                    <td>@r.UserName</td>
+                    <td>@r.LabName</td>
+                    <td>@r.Fecha.ToShortDateString()</td>
+                    <td>@r.HoraInicio</td>
+                    <td>@r.HoraFin</td>
+                    <td>@r.Estado</td>
+                    <td>
+                        <form method="post" asp-page-handler="Cancel" style="display:inline-block;">
+                            <input type="hidden" name="id" value="@r.Id" />
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-danger">Cancelar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

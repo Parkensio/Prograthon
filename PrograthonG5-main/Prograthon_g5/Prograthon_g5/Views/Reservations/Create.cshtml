@@ -1,0 +1,58 @@
+@model Prograthon_g5.Models.Reservation
+
+@{
+    ViewData["Title"] = "Crear reserva";
+    var users = ViewBag.Users as List<Prograthon_g5.Models.User> ?? new List<Prograthon_g5.Models.User>();
+    var labs = ViewBag.Labs as List<Prograthon_g5.Models.Laboratory> ?? new List<Prograthon_g5.Models.Laboratory>();
+}
+
+<h2>Crear reserva</h2>
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Usuario</label>
+        <select asp-for="UserId" class="form-select">
+            @foreach (var u in users)
+            {
+                <option value="@u.Id">@u.Name (@u.Email)</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Laboratorio</label>
+        <select asp-for="LaboratoryId" class="form-select">
+            @foreach (var l in labs)
+            {
+                <option value="@l.Id">@l.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Fecha" class="form-label">Fecha</label>
+        <input asp-for="Fecha" class="form-control" type="date" />
+        <span asp-validation-for="Fecha" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="HoraInicio" class="form-label">Hora inicio</label>
+        <input asp-for="HoraInicio" class="form-control" type="time" />
+        <span asp-validation-for="HoraInicio" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="HoraFin" class="form-label">Hora fin</label>
+        <input asp-for="HoraFin" class="form-control" type="time" />
+        <span asp-validation-for="HoraFin" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

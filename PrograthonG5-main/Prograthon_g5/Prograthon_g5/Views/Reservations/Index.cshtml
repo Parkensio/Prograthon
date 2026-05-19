@@ -1,0 +1,55 @@
+@model List<Prograthon_g5.Models.ReservationViewModel>
+
+@{
+    ViewData["Title"] = "Reservas";
+}
+
+<h2>Reservas</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Crear reserva</a>
+</p>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>No hay reservas registradas.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Laboratorio</th>
+                <th>Fecha</th>
+                <th>Hora inicio</th>
+                <th>Hora fin</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.UserName</td>
+                    <td>@r.LabName</td>
+                    <td>@r.Fecha.ToShortDateString()</td>
+                    <td>@r.HoraInicio</td>
+                    <td>@r.HoraFin</td>
+                    <td>@r.Estado</td>
+                    <td>
+                        @if (r.Estado == "activa")
+                        {
+                            <form asp-action="Cancel" method="post" style="display:inline-block;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@r.Id" />
+                                <button type="submit" class="btn btn-sm btn-danger">Cancelar</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
